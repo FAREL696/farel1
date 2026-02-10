@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Diri</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to bottom, #00c6ff, #0072ff, #fddb92);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Efek ombak ringan */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.25) 10%, transparent 11%) 0 0 / 90px 90px;
+            animation: waveMove 18s linear infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes waveMove {
+            from { transform: translateY(0); }
+            to { transform: translateY(-180px); }
+        }
+
+        .container {
+            position: relative;
+            max-width: 520px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(12px);
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        h2 {
+            text-align: center;
+            color: #fffde7;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        p {
+            font-size: 16px;
+            margin: 10px 0;
+            color: #ffffff;
+            background: rgba(255,255,255,0.15);
+            padding: 10px;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        p:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateX(5px);
+        }
+
+        .label {
+            font-weight: bold;
+            color: #ffe082;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🏖 Data Diri</h2>
+    <p><span class="label">Nama:</span> Farel</p>
+    <p><span class="label">Tempat, Tanggal Lahir:</span> New York, 01 Januari 2067</p>
+    <p><span class="label">Jenis Kelamin:</span> Laki-laki </p>
+    <p><span class="label">Alamat:</span> Brooklyn</p>
+    <p><span class="label">Email:</span> Farell@email.com</p>
+    <p><span class="label">No. HP:</span> 086767676767</p>
+    <p><span class="label">Hobi:</span> gonta ganti cewe</p>
+</div>
+
+</body>
+</html>

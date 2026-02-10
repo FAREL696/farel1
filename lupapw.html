@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buat Akun</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to bottom, #134E5E, #71B280);
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Efek daun bergerak */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.15) 8%, transparent 9%) 0 0 / 70px 70px;
+            animation: leafMove 25s linear infinite;
+            opacity: 0.25;
+        }
+
+        @keyframes leafMove {
+            from { transform: translateY(0); }
+            to { transform: translateY(250px); }
+        }
+
+        .register-container {
+            position: relative;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(14px);
+            padding: 35px;
+            border-radius: 18px;
+            width: 360px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #e8f5e9;
+            letter-spacing: 1px;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #c8e6c9;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            background: rgba(255,255,255,0.9);
+            transition: 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            box-shadow: 0 0 10px #66bb6a;
+            background: white;
+        }
+
+        .show-password {
+            margin-top: 6px;
+            font-size: 13px;
+            color: #e8f5e9;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(45deg, #56ab2f, #a8e063);
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px #81c784;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 14px;
+            color: #e8f5e9;
+        }
+
+        .footer a {
+            text-decoration: none;
+            color: #a5d6a7;
+            font-weight: bold;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        .error {
+            color: #ffccbc;
+            font-size: 13px;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="register-container">
+    <h2>🌿 Buat Akun</h2>
+    <form onsubmit="return validasiForm()">
+        <div class="input-group">
+            <label>Nama Lengkap</label>
+            <input type="text" id="nama" placeholder="Masukkan nama lengkap" required>
+        </div>
+
+        <div class="input-group">
+            <label>Email</label>
+            <input type="email" id="email" placeholder="Masukkan email" required>
+        </div>
+
+        <div class="input-group">
+            <label>Username</label>
+            <input type="text" id="username" placeholder="Masukkan username" required>
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" id="password" placeholder="Masukkan password" required>
+        </div>
+
+        <div class="input-group">
+            <label>Konfirmasi Password</label>
+            <input type="password" id="konfirmasi" placeholder="Ulangi password" required>
+            <div class="show-password">
+                <input type="checkbox" onclick="togglePassword()"> Tampilkan Password
+            </div>
+        </div>
+
+        <button type="submit">Daftar</button>
+        <div class="error" id="errorMsg"></div>
+    </form>
+
+    <div class="footer">
+        <p>Sudah punya akun? <a href="far.html">Login</a></p>
+    </div>
+</div>
+
+<script>
+function togglePassword() {
+    let pass = document.getElementById("password");
+    let konfirmasi = document.getElementById("konfirmasi");
+
+    if (pass.type === "password") {
+        pass.type = "text";
+        konfirmasi.type = "text";
+    } else {
+        pass.type = "password";
+        konfirmasi.type = "password";
+    }
+}
+
+function validasiForm() {
+    let pass = document.getElementById("password").value;
+    let konfirmasi = document.getElementById("konfirmasi").value;
+    let error = document.getElementById("errorMsg");
+
+    if (pass !== konfirmasi) {
+        error.innerText = "Password tidak sama!";
+        return false;
+    }
+
+    alert("Pendaftaran berhasil!");
+    return true;
+}
+</script>
+
+</body>
+</html>
